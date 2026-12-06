@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube 6-Year Per-Video Data Saver (2026-2032)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: #0b0f19; color: #f1f5f9; padding: 15px 10px; }
+        
+        .app-container {
+            max-width: 550px;
+            margin: 0 auto;
+            background: #111827;
+            padding: 20px 15px;
+            border-radius: 20px;
+            border: 1px solid #1f2937;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+        }
+
+        h2 { text-align: center; color: #38bdf8; font-size: 20px; font-weight: 800; }
+        p.subtitle { text-align: center; color: #64748b; font-size: 12px; margin-bottom: 20px; }
+
+        .form-card {
+            background: #1e293b;
+            padding: 15px;
+            border-radius: 14px;
+            border: 1px solid #334155;
+            margin-bottom: 20px;
+        }
+
+        .form-card h3 { font-size: 14px; color: #38bdf8; margin-bottom: 12px; font-weight: 700; }
+
+        .input-row { display: flex; gap: 10px; margin-bottom: 10px; }
+        .input-group { flex: 1; }
+        label { display: block; font-size: 11px; color: #cbd5e1; margin-bottom: 4px; font-weight: 600; }
+
+        select, input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            background: #0b0f19;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .calc-box {
+            background: #090d16;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px dashed #38bdf8;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .calc-box label { color: #94a3b8; font-size: 11px; }
+        .calc-box span { color: #38bdf8; font-size: 15px; font-weight: 800; }
+
+        .btn-save {
+            width: 100%;
+            padding: 12px;
+            background: #38bdf8;
+            color: #0b0f19;
+            font-weight: 800;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-save:active { opacity: 0.8; }
+
+        .summary-box {
+            background: rgba(56, 189, 248, 0.08);
+            border: 1px solid #38bdf8;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+        }
+
+        .summary-item label { font-size: 10px; color: #94a3b8; text-transform: uppercase; }
+        .summary-item div { font-size: 15px; font-weight: 800; color: #4ade80; margin-top: 2px; }
+
+        .filter-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .filter-row label { font-size: 12px; color: #cbd5e1; font-weight: 700; }
+        .filter-row select { width: auto; padding: 6px 12px; font-size: 12px; }
+
+        .table-container { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 11px; text-align: left; }
+        th { background: #1e293b; color: #38bdf8; padding: 10px 8px; border-bottom: 1px solid #334155; }
+        td { padding: 10px 8px; border-bottom: 1px solid #1f2937; color: #e2e8f0; }
+        
+        .btn-del { color: #f43f5e; background: none; border: none; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <h2>YouTube 6-Year Tracker (2026-2032) 🚀</h2>
+        <p class="subtitle">Per-Video Views & Auto Monthly Data Saver</p>
+
+        <!-- Entry Form -->
+        <div class="form-card">
+            <h3>➕ Enter Monthly Video Details</h3>
+            
+            <div class="input-row">
+                <div class="input-group">
+                    <label>Year</label>
+                    <select id="yearInput">
+                        <option value="2026">2026</option>
+                        <option value="2027">2027</option>
+                        <option value="2028">2028</option>
+                        <option value="2029">2029</option>
+                        <option value="2030">2030</option>
+                        <option value="2031">2031</option>
+                        <option value="2032">2032</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Month</label>
+                    <select id="monthInput">
+                        <option value="Jan">Jan</option>
+                        <option value="Feb">Feb</option>
+                        <option value="Mar">Mar</option>
+                        <option value="Apr">Apr</option>
+                        <option value="May">May</option>
+                        <option value="Jun">Jun</option>
+                        <option value="Jul">Jul</option>
+                        <option value="Aug">Aug</option>
+                        <option value="Sep">Sep</option>
+                        <option value="Oct">Oct</option>
+                        <option value="Nov">Nov</option>
+                        <option value="Dec">Dec</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-row">
+                <div class="input-group">
+                    <label>Videos Count (Is Mahine Kitni Videos?)</label>
+                    <input type="number" id="videoCount" placeholder="e.g. 10" oninput="calculateTotalViews()">
+                </div>
+                <div class="input-group">
+                    <label>Avg Views Per Video (Ek Video par Views)</label>
+                    <input type="number" id="perVideoViews" placeholder="e.g. 50000" oninput="calculateTotalViews()">
+                </div>
+            </div>
+
+            <div class="calc-box">
+                <label>Calculated Total Views for Month: </label>
+                <span id="autoTotalViews">0</span>
+            </div>
+
+            <div class="input-row">
+                <div class="input-group">
+                    <label>RPM (₹)</label>
+                    <input type="number" id="rpmInput" placeholder="e.g. 60" value="60">
+                </div>
+                <div class="input-group">
+                    <label>Sponsorship (₹)</label>
+                    <input type="number" id="sponsorInput" placeholder="e.g. 50000" value="0">
+                </div>
+                <div class="input-group">
+                    <label>Expenses (₹)</label>
+                    <input type="number" id="expenseInput" placeholder="e.g. 15000" value="0">
+                </div>
+            </div>
+
+            <button class="btn-save" onclick="saveData()">💾 Save Monthly Record</button>
+        </div>
+
+        <!-- Totals Summary -->
+        <div class="summary-box">
+            <div class="summary-item">
+                <label>6-Yr Total Views</label>
+                <div id="totViews" style="color:#38bdf8;">0</div>
+            </div>
+            <div class="summary-item">
+                <label>Total Gross</label>
+                <div id="totGross">₹0</div>
+            </div>
+            <div class="summary-item">
+                <label>Net Savings</label>
+                <div id="totNet">₹0</div>
+            </div>
+        </div>
+
+        <!-- Filter & Table Display -->
+        <div class="filter-row">
+            <label>📋 View Records:</label>
+            <select id="filterYear" onchange="renderTable()">
+                <option value="ALL">All Years (2026-2032)</option>
+                <option value="2026">2026</option>
+                <option value="2027">2027</option>
+                <option value="2028">2028</option>
+                <option value="2029">2029</option>
+                <option value="2030">2030</option>
+                <option value="2031">2031</option>
+                <option value="2032">2032</option>
+            </select>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th>Videos</th>
+                        <th>Views/Vid</th>
+                        <th>Tot Views</th>
+                        <th>Net (₹)</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="dataTable">
+                    <!-- Dynamic Saved Rows -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let trackerData = JSON.parse(localStorage.getItem('ytTracker6YearsV2')) || [];
+
+        function calculateTotalViews() {
+            let vCount = parseFloat(document.getElementById('videoCount').value) || 0;
+            let vViews = parseFloat(document.getElementById('perVideoViews').value) || 0;
+            let total = vCount * vViews;
+            document.getElementById('autoTotalViews').innerText = total.toLocaleString('en-IN');
+            return total;
+        }
+
+        function calculateTax(taxableYearly) {
+            if (taxableYearly <= 1200000) return 0;
+            let tax = 0;
+            let inc = taxableYearly;
+            if (inc > 400000) tax += Math.min(inc - 400000, 400000) * 0.05;
+            if (inc > 800000) tax += Math.min(inc - 800000, 400000) * 0.10;
+            if (inc > 1200000) tax += Math.min(inc - 1200000, 400000) * 0.15;
+            if (inc > 1600000) tax += Math.min(inc - 1600000, 400000) * 0.20;
+            if (inc > 2000000) tax += Math.min(inc - 2000000, 400000) * 0.25;
+            if (inc > 2400000) tax += (inc - 2400000) * 0.30;
+            return Math.round(tax + (tax * 0.04));
+        }
+
+        function saveData() {
+            let yr = document.getElementById('yearInput').value;
+            let mth = document.getElementById('monthInput').value;
+            let vCount = parseFloat(document.getElementById('videoCount').value) || 0;
+            let vViews = parseFloat(document.getElementById('perVideoViews').value) || 0;
+            let views = vCount * vViews;
+            
+            let rpm = parseFloat(document.getElementById('rpmInput').value) || 0;
+            let sponsor = parseFloat(document.getElementById('sponsorInput').value) || 0;
+            let expense = parseFloat(document.getElementById('expenseInput').value) || 0;
+
+            let adsense = (views / 1000) * rpm;
+            let gross = adsense + sponsor;
+            
+            let annualProp = (gross - expense) * 12;
+            let annualTax = calculateTax(annualProp);
+            let monthlyTax = Math.round(annualTax / 12);
+            let net = Math.round(gross - expense - monthlyTax);
+
+            let record = { id: Date.now(), key: yr + "-" + mth, year: yr, month: mth, vCount, vViews, views, rpm, gross: Math.round(gross), tax: monthlyTax, net };
+
+            let idx = trackerData.findIndex(item => item.key === record.key);
+            if (idx >= 0) trackerData[idx] = record;
+            else trackerData.push(record);
+
+            localStorage.setItem('ytTracker6YearsV2', JSON.stringify(trackerData));
+            renderTable();
+        }
+
+        function deleteRecord(id) {
+            trackerData = trackerData.filter(item => item.id !== id);
+            localStorage.setItem('ytTracker6YearsV2', JSON.stringify(trackerData));
+            renderTable();
+        }
+
+        function renderTable() {
+            let tbody = document.getElementById('dataTable');
+            tbody.innerHTML = '';
+
+            let filterYr = document.getElementById('filterYear').value;
+
+            let sumViews = 0, sumGross = 0, sumNet = 0;
+
+            trackerData.forEach(item => {
+                sumViews += item.views;
+                sumGross += item.gross;
+                sumNet += item.net;
+
+                if (filterYr === "ALL" || item.year === filterYr) {
+                    let tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><b>${item.month} ${item.year}</b></td>
+                        <td>${item.vCount}</td>
+                        <td>${item.vViews.toLocaleString('en-IN')}</td>
+                        <td style="color:#38bdf8;">${item.views.toLocaleString('en-IN')}</td>
+                        <td style="color:#4ade80;"><b>₹${item.net.toLocaleString('en-IN')}</b></td>
+                        <td><button class="btn-del" onclick="deleteRecord(${item.id})">✕</button></td>
+                    `;
+                    tbody.appendChild(tr);
+                }
+            });
+
+            document.getElementById('totViews').innerText = sumViews.toLocaleString('en-IN');
+            document.getElementById('totGross').innerText = "₹" + sumGross.toLocaleString('en-IN');
+            document.getElementById('totNet').innerText = "₹" + sumNet.toLocaleString('en-IN');
+        }
+
+        renderTable();
+    </script>
+</body>
+</html>
